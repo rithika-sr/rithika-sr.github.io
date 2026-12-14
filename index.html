@@ -361,9 +361,6 @@ nav.scrolled{box-shadow:0 6px 40px rgba(59,33,24,0.2);}
 .copy-btn.copied .check-icon{display:inline-block !important;}
 
 /* FOOTER */
-footer{background:rgba(46,26,14,0.92);padding:3rem 5rem;}
-.footer-bottom{display:flex;justify-content:space-between;align-items:center;font-family:var(--mono);font-size:0.63rem;color:rgba(255,255,255,0.3);}
-.footer-logo{font-family:var(--serif);font-style:italic;font-size:1.4rem;font-weight:900;color:rgba(255,255,255,0.5);}
 
 /* RESPONSIVE */
 @media(max-width:1100px){
@@ -419,7 +416,6 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 .sec-title em{color:#A86E3E;}
 #whatibuild .sec-label,#research .sec-label{color:var(--amber);}
 #whatibuild .sec-title em,#research .sec-title em{color:var(--amber);}
-.footer-bottom span{color:#A8988C;}
 .nav-toggle{display:none;}
 @media(max-width:700px){
   #home{padding:7rem 1.25rem 3rem;}
@@ -532,12 +528,78 @@ html[data-theme="dark"]{background-color:#140E0A;}
 .theme-toggle .fa-sun{display:none;}
 [data-theme="dark"] .theme-toggle .fa-sun{display:inline;}
 [data-theme="dark"] .theme-toggle .fa-moon{display:none;}
-html.theme-anim body::before,html.theme-anim section,html.theme-anim nav{transition:background-color 0.35s ease,color 0.35s ease;}
+
+/* ── FOOTER: COAST-TO-COAST SKYLINE ─────── */
+footer{position:relative;isolation:isolate;padding:5.5rem 5rem 2rem;background:linear-gradient(180deg,#F4EADB 0%,#F2E3CC 62%,#EFD3AE 100%);border-top:1px solid rgba(192,133,82,0.25);color:var(--text);overflow:hidden;
+  --sky-ink:rgba(107,61,42,0.62);--sky-home:#8F5A2E;--sky-gg:#B4532A;--sky-route:rgba(143,90,46,0.55);}
+[data-theme="dark"] footer{background:linear-gradient(180deg,#120C09 0%,#161019 62%,#1C1627 100%);border-top-color:rgba(212,165,116,0.14);
+  --sky-ink:rgba(226,200,168,0.55);--sky-home:#E2B887;--sky-gg:#E58A5C;--sky-route:rgba(226,184,135,0.5);}
+.ft-top{display:grid;grid-template-columns:1.5fr 1fr 0.9fr;gap:3rem;max-width:1240px;margin:0 auto;}
+.ft-eyebrow{font-family:var(--mono);font-size:0.7rem;letter-spacing:0.18em;text-transform:uppercase;color:#8F5A2E;margin-bottom:1.1rem;}
+[data-theme="dark"] .ft-eyebrow{color:var(--amber-light);}
+.ft-headline{font-family:var(--serif);font-size:clamp(1.9rem,3.2vw,2.7rem);font-weight:800;line-height:1.12;color:var(--brown-dark);max-width:16ch;}
+.ft-headline em{color:#A86E3E;font-weight:700;}
+[data-theme="dark"] .ft-headline{color:#F3E6D3;}
+[data-theme="dark"] .ft-headline em{color:var(--amber-light);}
+.ft-sub{margin-top:1rem;max-width:44ch;font-size:0.92rem;line-height:1.75;color:var(--text-muted);}
+.ft-email{display:inline-flex;align-items:center;gap:0.6rem;margin-top:1.4rem;font-size:1.02rem;font-weight:600;color:var(--text);text-decoration:none;border-bottom:1px solid rgba(192,133,82,0.45);padding-bottom:0.25rem;transition:gap 0.25s,border-color 0.25s;}
+.ft-email:hover{gap:0.9rem;border-color:var(--amber);}
+.ft-index{list-style:none;display:grid;grid-template-columns:1fr 1fr;grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:0.75rem 1.5rem;}
+.ft-links{list-style:none;display:flex;flex-direction:column;gap:0.75rem;}
+.ft-index a,.ft-links a{color:var(--text);text-decoration:none;font-size:0.95rem;transition:color 0.2s;}
+.ft-links a{display:inline-flex;align-items:center;gap:0.55rem;}
+.ft-links i{width:1rem;color:#8F5A2E;}
+[data-theme="dark"] .ft-links i{color:var(--amber-light);}
+.ft-index a:hover,.ft-links a:hover{color:#8F5A2E;}
+[data-theme="dark"] .ft-index a:hover,[data-theme="dark"] .ft-links a:hover{color:var(--amber-light);}
+.ft-skyline{margin:3.5rem -5rem 0;padding:0 1.5rem;}
+.sky{display:block;width:100%;height:auto;max-height:340px;overflow:visible;}
+.sky-line{fill:none;stroke:var(--sky-ink);stroke-width:1.5;stroke-linejoin:round;stroke-linecap:round;}
+.sky-gg{stroke:var(--sky-gg);}
+.sky-home{stroke:var(--sky-home);stroke-width:1.8;}
+.sky-ground{stroke:var(--sky-ink);stroke-width:1.5;}
+.sky-water{stroke:var(--sky-ink);stroke-width:1.2;stroke-dasharray:3 9;opacity:0.7;}
+.sky-route{fill:none;stroke:var(--sky-route);stroke-width:1.4;stroke-dasharray:5 7;}
+.sky-plane{fill:var(--sky-home);}
+.sky-pin{fill:var(--sky-home);fill-rule:evenodd;}
+.sky-label text{font-family:var(--mono);font-size:13px;letter-spacing:0.14em;text-transform:uppercase;fill:#7A5548;text-anchor:middle;}
+[data-theme="dark"] .sky-label text{fill:#C4AE9C;}
+.sky-sun{transition:opacity 0.6s;}
+.sky-night{opacity:0;transition:opacity 0.6s;}
+.sky-moon{fill:#F1E2C8;}
+.sky-star{fill:#F1E2C8;animation:twinkle 3.2s ease-in-out infinite;}
+@keyframes twinkle{0%,100%{opacity:0.9}50%{opacity:0.25}}
+[data-theme="dark"] .sky-sun{opacity:0;}
+[data-theme="dark"] .sky-night{opacity:1;}
+/* draw-in when the footer scrolls into view */
+.sky.ready .sky-line [pathLength]{stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 2.4s cubic-bezier(0.65,0,0.35,1);}
+.sky.ready .sky-gg [pathLength]{transition-delay:0.1s;}
+.sky.ready .sky-home [pathLength]{transition-delay:0.5s;}
+.sky.ready .sky-route,.sky.ready .sky-plane,.sky.ready .sky-pin{opacity:0;transition:opacity 0.8s ease 1.9s;}
+.sky.ready.in .sky-line [pathLength]{stroke-dashoffset:0;}
+.sky.ready.in .sky-route,.sky.ready.in .sky-plane,.sky.ready.in .sky-pin{opacity:1;}
+.ft-bottom{display:flex;justify-content:space-between;align-items:center;gap:1.5rem;flex-wrap:wrap;max-width:1240px;margin:1.25rem auto 0;padding-top:1.25rem;border-top:1px solid rgba(192,133,82,0.22);}
+.ft-meta{display:flex;flex-direction:column;gap:0.35rem;font-family:var(--mono);font-size:0.72rem;letter-spacing:0.04em;color:#7A5548;}
+[data-theme="dark"] .ft-meta{color:#C4AE9C;}
+.ft-right{flex-direction:row;align-items:center;gap:1rem;}
+.ft-totop{display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;border-radius:50%;border:1px solid rgba(192,133,82,0.45);color:#8F5A2E;text-decoration:none;transition:transform 0.25s,background 0.25s;}
+.ft-totop:hover{transform:translateY(-3px);background:rgba(192,133,82,0.12);}
+[data-theme="dark"] .ft-totop{color:var(--amber-light);}
+@media(max-width:1100px){footer{padding:4.5rem 2.5rem 2rem;}.ft-skyline{margin:3rem -2.5rem 0;padding:0 0.5rem;}.ft-top{grid-template-columns:1fr 1fr;}.ft-statement{grid-column:1/-1;}}
+@media(max-width:700px){footer{padding:3.5rem 1.25rem 1.5rem;}.ft-skyline{margin:2.5rem -1.25rem 0;padding:0;}.ft-top{grid-template-columns:1fr;gap:2.25rem;}
+  .sky-line,.sky-ground{stroke-width:3;}.sky-home{stroke-width:3.4;}.sky-route{stroke-width:2.6;}.sky-label{display:none;}
+  .ft-right{flex-direction:column-reverse;align-items:flex-start;}}
+/* ── THEME REVEAL (View Transitions) ────── */
+html.theme-vt::view-transition-old(root),html.theme-vt::view-transition-new(root){animation:none;mix-blend-mode:normal;}
+html.theme-vt::view-transition-new(root){animation:theme-reveal 0.75s cubic-bezier(0.65,0,0.35,1) both;}
+@keyframes theme-reveal{from{clip-path:circle(0 at var(--vt-x,100%) var(--vt-y,0))}to{clip-path:circle(var(--vt-r,150vmax) at var(--vt-x,100%) var(--vt-y,0))}}
+html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::after{transition:background-color 0.4s ease,border-color 0.4s ease,color 0.4s ease,fill 0.4s ease,stroke 0.4s ease,opacity 0.4s ease!important;}
 @media(prefers-reduced-motion:reduce){
   html{scroll-behavior:auto;}
   *,*::before,*::after{animation:none!important;transition:none!important;}
   .sa,.sa-left,.sa-right{opacity:1!important;transform:none!important;}
   .cursor{display:none;}
+  .sky-star{animation:none;}
 }
 </style>
 <script type="application/ld+json">
@@ -552,7 +614,7 @@ html.theme-anim body::before,html.theme-anim section,html.theme-anim nav{transit
 <canvas id="bg-light" aria-hidden="true"></canvas>
 <canvas id="bg-dark" aria-hidden="true"></canvas>
 
-<nav id="mainNav">
+<nav id="mainNav" aria-label="Main">
   <a href="#home" class="nav-logo" aria-label="RSR, back to top">RSR</a>
   <ul class="nav-links" id="navLinks">
     <li><a href="#home" data-section="home">Home</a></li>
@@ -968,9 +1030,51 @@ html.theme-anim body::before,html.theme-anim section,html.theme-anim nav{transit
 </main>
 
 <footer id="footer-area">
-  <div class="footer-bottom">
-    <span class="footer-logo">RSR</span>
-    <span>2026 Rithika Sankar Rajeswari · Boston, MA</span>
+  <div class="ft-top">
+    <div class="ft-statement">
+      <p class="ft-eyebrow">Based in Boston · open to relocating</p>
+      <p class="ft-headline">From Boston to <em>anywhere</em> in the US.</p>
+      <p class="ft-sub">Looking for full-time roles in data science, ML and data engineering from January 2027, and happy to move for the right team.</p>
+      <a class="ft-email" href="mailto:rithikasankarrajeswari@gmail.com">rithikasankarrajeswari<wbr>@gmail.com <i class="fas fa-arrow-right" aria-hidden="true"></i></a>
+    </div>
+    <div class="ft-col" role="navigation" aria-label="Footer">
+      <p class="ft-eyebrow">Index</p>
+      <ul class="ft-index">
+        <li><a href="#home">Home</a></li><li><a href="#about">About</a></li><li><a href="#experience">Experience</a></li><li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li><li><a href="#education">Education</a></li><li><a href="#research">Research</a></li><li><a href="#contact">Contact</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <p class="ft-eyebrow">Elsewhere</p>
+      <ul class="ft-links">
+        <li><a href="https://www.linkedin.com/in/rithikasr/" target="_blank" rel="noopener noreferrer"><i class="fab fa-linkedin" aria-hidden="true"></i> LinkedIn <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://github.com/rithika-sr" target="_blank" rel="noopener noreferrer"><i class="fab fa-github" aria-hidden="true"></i> GitHub <span aria-hidden="true">↗</span></a></li>
+        <li><a href="https://scholar.google.com/citations?hl=en&amp;user=8g7kV8UAAAAJ" target="_blank" rel="noopener noreferrer"><i class="fas fa-graduation-cap" aria-hidden="true"></i> Google Scholar <span aria-hidden="true">↗</span></a></li>
+        <li><a href="mailto:rithikasankarrajeswari@gmail.com"><i class="fas fa-envelope" aria-hidden="true"></i> Email</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-skyline">
+  <svg class="sky" viewBox="0 -24 1400 330" preserveAspectRatio="xMidYMax meet" role="img" aria-labelledby="skyTitle">
+    <title id="skyTitle">Line drawing of a coast-to-coast skyline: the Golden Gate Bridge, Chicago, New York with the Empire State Building and the Statue of Liberty, and Boston marked as home</title>
+    <defs><radialGradient id="sunGlow"><stop offset="0" stop-color="#F6C98A" stop-opacity="0.95"/><stop offset="0.45" stop-color="#E9A866" stop-opacity="0.45"/><stop offset="1" stop-color="#E9A866" stop-opacity="0"/></radialGradient></defs>
+    <circle class="sky-sun" cx="235" cy="168" r="92" fill="url(#sunGlow)"/>
+    <g class="sky-night"><circle class="sky-star" cx="60" cy="30" r="1.6" style="animation-delay:0s"/><circle class="sky-star" cx="180" cy="12" r="1.2" style="animation-delay:1.1s"/><circle class="sky-star" cx="300" cy="24" r="1.4" style="animation-delay:2.0s"/><circle class="sky-star" cx="420" cy="8" r="1.1" style="animation-delay:0.6s"/><circle class="sky-star" cx="610" cy="40" r="1.5" style="animation-delay:1.6s"/><circle class="sky-star" cx="820" cy="20" r="1.2" style="animation-delay:2.4s"/><circle class="sky-star" cx="900" cy="64" r="1.3" style="animation-delay:0.9s"/><circle class="sky-star" cx="1000" cy="18" r="1.6" style="animation-delay:1.9s"/><circle class="sky-star" cx="1180" cy="12" r="1.2" style="animation-delay:0.3s"/><circle class="sky-star" cx="1360" cy="28" r="1.4" style="animation-delay:1.3s"/><circle class="sky-star" cx="760" cy="60" r="1.0" style="animation-delay:2.8s"/><circle class="sky-star" cx="520" cy="18" r="1.1" style="animation-delay:0.2s"/><path class="sky-moon" d="M1300 14 A24 24 0 1 0 1324 52 A19 19 0 1 1 1300 14 Z"/></g>
+    <path class="sky-route" d="M1120 26 Q680 -44 235 44"/>
+    <path class="sky-plane" d="M672 -9 L686 -15 L684 -9 L686 -3 Z"/>
+    <g class="sky-line sky-gg"><line x1="132" y1="60" x2="132" y2="262" pathLength="1"/><line x1="148" y1="60" x2="148" y2="262" pathLength="1"/><line x1="129" y1="60" x2="151" y2="60" pathLength="1"/><line x1="132" y1="78" x2="148" y2="78" pathLength="1"/><line x1="132" y1="108" x2="148" y2="108" pathLength="1"/><line x1="132" y1="142" x2="148" y2="142" pathLength="1"/><line x1="132" y1="176" x2="148" y2="176" pathLength="1"/><line x1="322" y1="60" x2="322" y2="262" pathLength="1"/><line x1="338" y1="60" x2="338" y2="262" pathLength="1"/><line x1="319" y1="60" x2="341" y2="60" pathLength="1"/><line x1="322" y1="78" x2="338" y2="78" pathLength="1"/><line x1="322" y1="108" x2="338" y2="108" pathLength="1"/><line x1="322" y1="142" x2="338" y2="142" pathLength="1"/><line x1="322" y1="176" x2="338" y2="176" pathLength="1"/><path d="M24 192 Q92 158 132 62" pathLength="1"/><line x1="45.9" y1="178.9" x2="45.9" y2="195" pathLength="1"/><line x1="66.2" y1="162.4" x2="66.2" y2="195" pathLength="1"/><line x1="85.0" y1="142.5" x2="85.0" y2="195" pathLength="1"/><line x1="102.2" y1="119.1" x2="102.2" y2="195" pathLength="1"/><line x1="117.9" y1="92.3" x2="117.9" y2="195" pathLength="1"/><path d="M148 62 Q235 308 322 62" pathLength="1"/><line x1="161.4" y1="96.9" x2="161.4" y2="195" pathLength="1"/><line x1="174.8" y1="126.0" x2="174.8" y2="195" pathLength="1"/><line x1="188.2" y1="149.3" x2="188.2" y2="195" pathLength="1"/><line x1="201.5" y1="166.8" x2="201.5" y2="195" pathLength="1"/><line x1="214.9" y1="178.4" x2="214.9" y2="195" pathLength="1"/><line x1="228.3" y1="184.3" x2="228.3" y2="195" pathLength="1"/><line x1="241.7" y1="184.3" x2="241.7" y2="195" pathLength="1"/><line x1="255.1" y1="178.4" x2="255.1" y2="195" pathLength="1"/><line x1="268.5" y1="166.8" x2="268.5" y2="195" pathLength="1"/><line x1="281.8" y1="149.3" x2="281.8" y2="195" pathLength="1"/><line x1="295.2" y1="126.0" x2="295.2" y2="195" pathLength="1"/><line x1="308.6" y1="96.9" x2="308.6" y2="195" pathLength="1"/><path d="M338 62 Q378 158 446 192" pathLength="1"/><line x1="352.1" y1="92.3" x2="352.1" y2="195" pathLength="1"/><line x1="367.8" y1="119.1" x2="367.8" y2="195" pathLength="1"/><line x1="385.0" y1="142.5" x2="385.0" y2="195" pathLength="1"/><line x1="403.8" y1="162.4" x2="403.8" y2="195" pathLength="1"/><line x1="424.1" y1="178.9" x2="424.1" y2="195" pathLength="1"/><line x1="20" y1="195" x2="452" y2="195" pathLength="1"/><line x1="20" y1="201" x2="452" y2="201" pathLength="1"/><path d="M62 201 V262 M96 201 V262 M380 201 V262 M414 201 V262" pathLength="1"/></g>
+    <g class="sky-line"><rect x="472" y="205" width="26" height="57" pathLength="1"/><path d="M505 262 V122 H515 V97 H523 V82 H547 V97 H555 V122 H565 V262" pathLength="1"/><line x1="530" y1="82" x2="530" y2="44" pathLength="1"/><line x1="541" y1="82" x2="541" y2="50" pathLength="1"/><rect x="574" y="178" width="30" height="84" pathLength="1"/><rect x="628" y="190" width="30" height="72" pathLength="1"/><path d="M668 262 V162 H676 V142 H684 V114 H690 V97 H696 V84 H704 V97 H710 V114 H716 V142 H724 V162 H732 V262" pathLength="1"/><line x1="700" y1="84" x2="700" y2="46" pathLength="1"/><path d="M742 262 V142 H770 V262" pathLength="1"/><path d="M744 142 Q756 104 768 142" pathLength="1"/><path d="M748 128 Q756 102 764 128" pathLength="1"/><line x1="756" y1="106" x2="756" y2="76" pathLength="1"/><rect x="782" y="198" width="24" height="64" pathLength="1"/><path d="M822 262 Q850 252 878 262" pathLength="1"/><path d="M836 258 L839 218 H861 L864 258" pathLength="1"/><line x1="833" y1="218" x2="867" y2="218" pathLength="1"/><path d="M842 218 L845 172 H855 L858 218 Z" pathLength="1"/><circle cx="850" cy="165" r="5.5" pathLength="1"/><path d="M850 159 V151 M846 160 L842 154 M854 160 L858 154 M844 163 L838 160 M856 163 L862 160" pathLength="1"/><path d="M855 174 L863 137" pathLength="1"/><path d="M859 137 H867 L866 132 H860 Z" pathLength="1"/><path d="M863 132 Q858 125 863 118 Q868 125 863 132 Z" pathLength="1"/><rect x="838" y="182" width="6" height="11" pathLength="1"/></g>
+    <g class="sky-line sky-home"><rect x="932" y="202" width="28" height="60" pathLength="1"/><rect x="975" y="96" width="40" height="166" pathLength="1"/><rect x="985" y="82" width="20" height="14" pathLength="1"/><line x1="995" y1="82" x2="995" y2="56" pathLength="1"/><path d="M1034 262 V76 L1072 68 V262" pathLength="1"/><line x1="1053" y1="73" x2="1053" y2="262" pathLength="1"/><rect x="1095" y="176" width="50" height="86" pathLength="1"/><rect x="1105" y="96" width="30" height="80" pathLength="1"/><circle cx="1120" cy="112" r="7" pathLength="1"/><path d="M1103 96 L1120 70 L1137 96" pathLength="1"/><line x1="1120" y1="70" x2="1120" y2="58" pathLength="1"/><rect x="1160" y="192" width="30" height="70" pathLength="1"/><rect x="1205" y="186" width="35" height="76" pathLength="1"/><rect x="1213" y="141" width="19" height="45" pathLength="1"/><rect x="1216" y="123" width="13" height="18" pathLength="1"/><path d="M1214 123 L1222.5 70 L1231 123" pathLength="1"/><path d="M1262 262 L1267 102 H1273 L1278 262" pathLength="1"/><path d="M1267 102 L1270 91 L1273 102" pathLength="1"/><rect x="1295" y="208" width="42" height="54" pathLength="1"/><rect x="1342" y="218" width="30" height="44" pathLength="1"/></g>
+    <path class="sky-pin" d="M1120 52 C1112 42 1110 37 1110 32 A10 10 0 1 1 1130 32 C1130 37 1128 42 1120 52 Z M1120 28 A4 4 0 1 0 1120.01 28 Z"/>
+    <line class="sky-ground" x1="0" y1="262" x2="1400" y2="262"/>
+    <line class="sky-water" x1="40" y1="274" x2="1360" y2="274"/><line class="sky-water" x1="120" y1="284" x2="1280" y2="284"/>
+    <g class="sky-label"><text x="235" y="302">San Francisco</text><text x="535" y="302">Chicago</text><text x="770" y="302">New York</text><text x="1150" y="302">Boston · home</text></g>
+  </svg>
+  </div>
+  <div class="ft-bottom">
+    <div class="ft-meta"><span>Boston, MA · <span id="ftTime">local time</span></span><span>Last updated · <span id="ftUpdated">December 2026</span></span></div>
+    <div class="ft-meta ft-right"><span>© 2026 Rithika Sankar Rajeswari · designed and built by hand</span>
+    <a href="#home" class="ft-totop" aria-label="Back to top"><i class="fas fa-arrow-up" aria-hidden="true"></i></a></div>
   </div>
 </footer>
 
@@ -1020,14 +1124,42 @@ window.addEventListener('DOMContentLoaded',function(){
   if(tt){
     syncTheme();
     tt.addEventListener('click',function(){
-      var next=document.documentElement.getAttribute('data-theme')==='dark'?'light':'dark';
-      document.documentElement.classList.add('theme-anim');
-      document.documentElement.setAttribute('data-theme',next);
-      try{localStorage.setItem('theme',next);}catch(e){}
-      syncTheme();
-      setTimeout(function(){document.documentElement.classList.remove('theme-anim');},400);
-      if(window.redrawBg)window.redrawBg();
+      var root=document.documentElement;
+      var cur=tt.dataset.target||root.getAttribute('data-theme');
+      var next=cur==='dark'?'light':'dark';
+      tt.dataset.target=next;
+      function apply(){
+        root.setAttribute('data-theme',next);
+        try{localStorage.setItem('theme',next);}catch(e){}
+        syncTheme();
+        if(window.redrawBg)window.redrawBg();
+        if(tt.dataset.target===next)delete tt.dataset.target;
+      }
+      if(REDUCED_MOTION){apply();return;}
+      if(document.startViewTransition){
+        var r=tt.getBoundingClientRect(),x=r.left+r.width/2,y=r.top+r.height/2;
+        root.style.setProperty('--vt-x',x+'px');root.style.setProperty('--vt-y',y+'px');
+        root.style.setProperty('--vt-r',Math.hypot(Math.max(x,innerWidth-x),Math.max(y,innerHeight-y))+'px');
+        root.classList.add('theme-vt');
+        var vt=document.startViewTransition(apply);
+        vt.finished.finally(function(){root.classList.remove('theme-vt');});
+      }else{
+        root.classList.add('theme-anim');apply();
+        setTimeout(function(){root.classList.remove('theme-anim');},450);
+      }
     });
+  }
+
+  // FOOTER
+  var ftT=document.getElementById('ftTime');
+  function tick(){try{ftT.textContent=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',minute:'2-digit'}).format(new Date())+' local time';}catch(e){}}
+  if(ftT){tick();setInterval(tick,30000);}
+  var ftU=document.getElementById('ftUpdated'),lm=new Date(document.lastModified);
+  if(ftU&&!isNaN(lm))ftU.textContent=lm.toLocaleDateString('en-US',{month:'long',year:'numeric'});
+  var sky=document.querySelector('.sky');
+  if(sky&&!REDUCED_MOTION&&'IntersectionObserver' in window){
+    sky.classList.add('ready');
+    new IntersectionObserver(function(es,o){es.forEach(function(e){if(e.isIntersecting){sky.classList.add('in');o.disconnect();}});},{threshold:0.25}).observe(sky);
   }
 
   // MOBILE MENU
@@ -1154,7 +1286,7 @@ window.addEventListener('DOMContentLoaded',function(){
   var lastW=window.innerWidth;
   window.addEventListener('resize',function(){resize();if(window.innerWidth!==lastW){lastW=window.innerWidth;nodes=Array.from({length:72},mkNode);}if(REDUCED_MOTION)draw();},{passive:true});
   nodes=Array.from({length:72},mkNode);
-  var DARK=['whatibuild','research','footer-area'];
+  var DARK=['whatibuild','research'];
   function dr(){return DARK.map(function(id){var el=document.getElementById(id);if(!el)return null;var r=el.getBoundingClientRect();return{top:r.top-10,bottom:r.bottom+10};}).filter(Boolean);}
   function inD(y,ranges){return ranges.some(function(r){return y>=r.top&&y<=r.bottom;});}
   function draw(){
