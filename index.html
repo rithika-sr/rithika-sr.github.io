@@ -175,6 +175,7 @@ nav.scrolled{box-shadow:0 6px 40px rgba(59,33,24,0.2);}
 .exp-card:hover::before{background:var(--amber);box-shadow:0 0 0 6px rgba(192,133,82,0.2),0 0 30px rgba(192,133,82,0.6);}
 .exp-card:hover::after{opacity:1;}
 .exp-card:first-child::before{background:var(--amber);box-shadow:0 0 0 5px rgba(192,133,82,0.25),0 0 24px rgba(192,133,82,0.6);}
+.exp-type{font-family:var(--mono);font-size:0.6rem;letter-spacing:0.12em;text-transform:uppercase;color:var(--text-muted);border:1px solid var(--glass-border);border-radius:999px;padding:0.15rem 0.55rem;margin-left:0.5rem;vertical-align:middle;font-style:normal;}
 .exp-current-badge{position:absolute;left:-2.9rem;top:-0.3rem;font-family:var(--mono);font-size:0.55rem;letter-spacing:0.2em;text-transform:uppercase;color:var(--amber);font-weight:700;background:var(--cream);padding:0.18rem 0.55rem;border-radius:100px;border:1px solid rgba(192,133,82,0.3);}
 .exp-period{font-family:var(--mono);font-size:0.63rem;color:var(--amber);letter-spacing:0.08em;margin-bottom:0.4rem;}
 .exp-co{font-size:0.75rem;font-weight:700;color:var(--brown-mid);text-transform:uppercase;letter-spacing:0.1em;}
@@ -544,45 +545,46 @@ footer{background:rgba(46,26,14,0.92);padding:3rem 5rem;}
       <div><p class="exp-period">Jan – May 2026</p><p class="exp-co">Medlaunch Concepts</p><p class="exp-loc">Clearwater, FL · Remote</p></div>
       <div><h3 class="exp-role">Data &amp; AI Engineering <em>Co-op</em></h3>
         <ul class="exp-bullets">
-          <li>Designed serverless AWS pipelines (Lambda, Glue, Step Functions) to process HIPAA-compliant healthcare accreditation datasets at scale</li>
-          <li>Developed PySpark ETL frameworks unifying multi-source data from Oracle, Salesforce, and unstructured documents into ML-ready semantic layers</li>
-          <li>Engineered core backend for Clara, an AI platform, optimizing real-time model inference and data retrieval at scale</li>
+          <li>Built batch and streaming ETL/ELT pipelines in Python and PySpark on AWS (Glue, EMR, Lambda, Step Functions) and Databricks, orchestrated with Airflow and dbt, turning accreditation data from Oracle, Salesforce and unstructured documents into ML-ready layers</li>
+          <li>Built core backend services for Clara, the company's healthcare AI platform, optimizing real-time model inference and data retrieval</li>
+          <li>Protected patient health information with field-level PII masking, role-based access and audit logging across S3 and Apache Iceberg, and cut Glue and Athena costs with partition pruning, file compaction and Parquet</li>
           <li>Built automated data profiling, anomaly detection and schema validation checks, cutting data-integrity incidents by 30% and saving 8 hours of manual troubleshooting a week</li>
         </ul>
-        <div class="tag-row"><span class="tag">AWS Lambda</span><span class="tag">PySpark</span><span class="tag">Step Functions</span><span class="tag">Glue</span><span class="tag">Athena</span><span class="tag">HIPAA</span><span class="tag">MLOps</span></div>
+        <div class="tag-row"><span class="tag">PySpark</span><span class="tag">AWS Glue</span><span class="tag">EMR</span><span class="tag">Lambda</span><span class="tag">Step Functions</span><span class="tag">Airflow</span><span class="tag">dbt</span><span class="tag">Databricks</span><span class="tag">Iceberg</span><span class="tag">HIPAA</span></div>
       </div>
     </div>
     <div class="exp-card sa d1">
-      <div><p class="exp-period">May 2025 – Present</p><p class="exp-co">Northeastern University</p><p class="exp-loc">Boston, MA · On Campus</p></div>
-      <div><h3 class="exp-role">Customer Experience <em>Analyst</em></h3>
+      <div><p class="exp-period">May 2025 – May 2026</p><p class="exp-co">Northeastern University</p><p class="exp-loc">Boston, MA · WeCare Student Support Office</p></div>
+      <div><h3 class="exp-role">Customer Experience <em>Analyst</em> <span class="exp-type">Part-time</span></h3>
         <ul class="exp-bullets">
-          <li>Monitored student traffic and support workflows to surface service bottlenecks and recommend process optimization strategies</li>
-          <li>Analyzed weekly trends in service hub activity to identify recurring issues and contribute data-driven recommendations</li>
-          <li>Collaborated with cross-functional staff to implement feedback loops and enhance service quality through operational data insights</li>
+          <li>Tracked student visit volumes and support-request patterns at the WeCare student support office to find where service slowed down</li>
+          <li>Analyzed weekly trends in service-hub activity to spot recurring issues and recommended process changes to the team</li>
+          <li>Worked with staff across offices to set up feedback loops that improved how student requests were handled</li>
         </ul>
-        <div class="tag-row"><span class="tag">Data Analysis</span><span class="tag">Process Optimization</span><span class="tag">Operational Analytics</span></div>
+        <div class="tag-row"><span class="tag">Data Analysis</span><span class="tag">Operational Analytics</span><span class="tag">Process Improvement</span></div>
       </div>
     </div>
     <div class="exp-card sa d1">
-      <div><p class="exp-period">Sep – Nov 2023</p><p class="exp-co">Pantech E-Learning</p><p class="exp-loc">India</p></div>
+      <div><p class="exp-period">Sep – Nov 2023</p><p class="exp-co">Pantech E-Learning</p><p class="exp-loc">Chennai, India</p></div>
       <div><h3 class="exp-role">Data Science <em>Intern</em></h3>
         <ul class="exp-bullets">
-          <li>Built customer churn prediction models using tree-based ensembles for automated early-risk detection and retention strategies</li>
-          <li>Engineered Python and SQL preprocessing pipelines for automated feature encoding and model readiness at scale</li>
-          <li>Generated ROI-focused insights via interactive Power BI dashboards translating model outputs for business stakeholders</li>
+          <li>Processed 100K+ student activity records with PySpark and SQL in Databricks, automating cleaning, feature encoding and schema validation</li>
+          <li>Built churn prediction models with XGBoost, Random Forest and logistic regression to flag at-risk learners early, improving attrition forecasting accuracy by 20%</li>
+          <li>Turned the model outputs into Power BI and Tableau dashboards so business teams could act on churn risk and retention</li>
         </ul>
-        <div class="tag-row"><span class="tag">Python</span><span class="tag">SQL</span><span class="tag">Power BI</span><span class="tag">Ensemble ML</span></div>
+        <div class="tag-row"><span class="tag">Python</span><span class="tag">PySpark</span><span class="tag">Databricks</span><span class="tag">SQL</span><span class="tag">XGBoost</span><span class="tag">Random Forest</span><span class="tag">Power BI</span><span class="tag">Tableau</span></div>
       </div>
     </div>
     <div class="exp-card sa d2">
-      <div><p class="exp-period">Aug 2021 – Aug 2022</p><p class="exp-co">Flare Innovations</p><p class="exp-loc">India</p></div>
+      <div><p class="exp-period">Aug 2021 – Aug 2022</p><p class="exp-co">Flare Innovations</p><p class="exp-loc">Chennai, India</p></div>
       <div><h3 class="exp-role">Data Science &amp; ML <em>Intern</em></h3>
         <ul class="exp-bullets">
-          <li>Engineered YOLOv7-based computer vision models for real-time plant disease detection, cutting manual inspection time by 50%</li>
-          <li>Architected real-time ETL pipelines on AWS Lambda processing 10K+ IoT readings per day to support predictive workflows</li>
-          <li>Deployed ML inference via Docker microservices, reducing crop losses by 40% through predictive decision intelligence</li>
+          <li>Built YOLOv7 computer vision models for real-time plant disease detection, cutting manual inspection time by 50%</li>
+          <li>Built streaming pipelines with AWS Lambda, Kafka, Python and SQL that ingested 10K+ IoT sensor readings a day into DynamoDB</li>
+          <li>Trained XGBoost and Random Forest risk models backed by hypothesis testing, anomaly and drift checks, and served them as Docker and Kubernetes microservices, reducing crop losses by 40%</li>
+          <li>Built Power BI, Tableau and Streamlit dashboards that put sensor KPIs and model alerts in front of stakeholders</li>
         </ul>
-        <div class="tag-row"><span class="tag">YOLOv7</span><span class="tag">AWS Lambda</span><span class="tag">Docker</span><span class="tag">Computer Vision</span><span class="tag">IoT</span></div>
+        <div class="tag-row"><span class="tag">YOLOv7</span><span class="tag">Computer Vision</span><span class="tag">AWS Lambda</span><span class="tag">Kafka</span><span class="tag">DynamoDB</span><span class="tag">XGBoost</span><span class="tag">Docker</span><span class="tag">Kubernetes</span><span class="tag">Streamlit</span></div>
       </div>
     </div>
   </div>
@@ -780,7 +782,7 @@ footer{background:rgba(46,26,14,0.92);padding:3rem 5rem;}
     <div class="sa-left">
       <p class="contact-info-label">Email</p>
       <div class="email-row">
-        <a href="mailto:sankarrajeswari.r@northeastern.edu" class="contact-email-big" id="emailLink"><span id="emailDisplay">sankarrajeswari&#8203;.r&#8203;&#64;&#8203;northeastern&#8203;.edu</span></a>
+        <a href="mailto:rithikasankarrajeswari@gmail.com" class="contact-email-big" id="emailLink"><span id="emailDisplay">rithikasankarrajeswari&#8203;&#64;gmail&#8203;.com</span></a>
         <button class="copy-btn" id="copyEmailBtn" aria-label="Copy email address" title="Copy email">
           <svg class="copy-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
           <svg class="check-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="display:none;"><polyline points="20 6 9 17 4 12"/></svg>
@@ -829,7 +831,7 @@ function toggleAbout(){
 
 // ── CONTACT FORM
 function copyEmailToClipboard(){
-  var email='sankarrajeswari.r@northeastern.edu';
+  var email='rithikasankarrajeswari@gmail.com';
   var btn=document.getElementById('copyEmailBtn');
   if(!btn)return;
   var label=btn.querySelector('.copy-label');
@@ -855,7 +857,7 @@ function sendMessage(){
   var s=document.getElementById('fsubject').value.trim(),m=document.getElementById('fmessage').value.trim();
   var st=document.getElementById('formStatus');
   if(!n||!e||!m){st.textContent='Please fill in name, email, and message.';return;}
-  window.location.href='mailto:sankarrajeswari.r@northeastern.edu?subject='+encodeURIComponent(s||'Portfolio contact from '+n)+'&body='+encodeURIComponent('From: '+n+' <'+e+'>\n\n'+m);
+  window.location.href='mailto:rithikasankarrajeswari@gmail.com?subject='+encodeURIComponent(s||'Portfolio contact from '+n)+'&body='+encodeURIComponent('From: '+n+' <'+e+'>\n\n'+m);
   st.style.color='var(--amber)';st.textContent='Opening your mail client...';
   setTimeout(function(){st.textContent='';},4000);
 }
