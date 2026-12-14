@@ -125,22 +125,10 @@ a.hero-badge{text-decoration:none;cursor:pointer;font-size:0.72rem;}
 
 /* ABOUT */
 #about{padding:5rem 5rem;background:rgba(255,255,255,0.84);}
-.about-trigger-row{display:flex;align-items:center;justify-content:space-between;gap:2rem;flex-wrap:wrap;}
-.about-toggle-btn{display:flex;align-items:center;gap:0.75rem;padding:0.9rem 1.75rem;background:var(--brown-dark);color:white;font-family:var(--sans);font-size:0.75rem;font-weight:700;letter-spacing:0.12em;text-transform:uppercase;border:none;border-radius:100px;cursor:pointer;transition:all 0.25s;flex-shrink:0;position:relative;overflow:hidden;}
-.about-toggle-btn::before{content:"";position:absolute;inset:0;background:linear-gradient(135deg,var(--amber),var(--brown-warm));opacity:0;transition:opacity 0.3s;}
-.about-toggle-btn:hover::before{opacity:1;}
-.about-toggle-btn:hover{transform:translateY(-2px);box-shadow:0 8px 24px rgba(192,133,82,0.4);}
-.about-btn-label,.about-chevron{position:relative;z-index:1;}
-.about-chevron{width:18px;height:18px;transition:transform 0.4s cubic-bezier(0.34,1.56,0.64,1);}
-.about-toggle-btn[aria-expanded="true"] .about-chevron{transform:rotate(180deg);}
-.about-body{max-height:0;overflow:hidden;opacity:0;transition:max-height 0.7s cubic-bezier(0.22,1,0.36,1),opacity 0.5s ease;}
-.about-body.open{max-height:1000px;opacity:1;}
-.about-divider{width:100%;height:2px;background:linear-gradient(90deg,var(--amber) 0%,rgba(192,133,82,0.12) 100%);margin:2.5rem 0 2rem;}
-.about-columns{display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:start;}
-.about-col p{font-size:1.02rem;color:var(--text-muted);line-height:1.92;margin-bottom:1.5rem;font-weight:400;text-align:justify;hyphens:auto;}
-.about-col p:first-child{font-size:1.06rem;color:var(--text);}
-.about-col strong{color:var(--brown-mid);font-weight:700;}
-.about-col.about-left p:first-child::first-letter{font-family:var(--serif);font-size:4.5rem;font-weight:900;color:var(--amber);float:left;line-height:0.75;margin-right:0.15em;margin-top:0.12em;}
+.about-grid{display:grid;grid-template-columns:0.8fr 1.2fr;gap:4rem;align-items:start;max-width:1240px;}
+.about-text p{font-size:1.02rem;line-height:1.85;color:var(--text-muted);margin-bottom:1.1rem;max-width:62ch;}
+.about-text p:first-child{color:var(--text);}
+.about-text strong{color:var(--brown-mid);font-weight:700;}
 
 /* WHAT I BUILD */
 #whatibuild{padding:7rem 5rem;background:rgba(46,26,14,0.88);overflow:hidden;}
@@ -368,9 +356,8 @@ a.hero-badge{text-decoration:none;cursor:pointer;font-size:0.72rem;}
   #home::before{display:none;}
   .hero-photo-col{width:100%;max-width:280px;margin:0 auto;}
   #about,#whatibuild,#experience,#projects,#skills,#education,#research,#contact,footer{padding:5rem 2.5rem;}
-  .about-columns,.edu-cards-row,.contact-layout,.research-grid{grid-template-columns:1fr;gap:1rem;}
+  .about-grid,.edu-cards-row,.contact-layout,.research-grid{grid-template-columns:1fr;gap:1rem;}
   .cert-row{grid-template-columns:1fr;}
-  .about-trigger-row{flex-direction:column;align-items:flex-start;}
   .wib-grid,.r-topics,.projects-grid{grid-template-columns:1fr;}
   .proj-card.wide{grid-column:span 1;}
   .exp-list{padding-left:2rem;}
@@ -483,8 +470,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{
 [data-theme="dark"] .btn-primary{background:#E7C9A3;color:#1E130B;}
 [data-theme="dark"] .btn-outline{color:#DDB892;}
 [data-theme="dark"] .photo-split-right{background:#E7C9A3;color:#1E130B;}
-[data-theme="dark"] .about-toggle-btn{background:#E7C9A3;color:#1E130B;}
-[data-theme="dark"] .about-col strong{color:#DDB892;}
+[data-theme="dark"] .about-text strong{color:#DDB892;}
 [data-theme="dark"] .sec-title{color:#F3E6D3;}
 [data-theme="dark"] #experience{background:rgba(24,17,12,0.82);}
 [data-theme="dark"] .exp-co{color:#DDB892;}
@@ -606,27 +592,15 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
 <div class="ticker-wrap" aria-hidden="true"><div class="ticker-track" id="ticker"></div></div>
 
 <section id="about">
-  <div class="about-trigger-row sa">
+  <div class="about-grid sa">
     <div>
       <p class="sec-label">Who I Am</p>
-      <h2 class="sec-title" style="margin-bottom:0;">A little <em>About Me</em></h2>
+      <h2 class="sec-title">A little <em>About Me</em></h2>
     </div>
-    <button type="button" class="about-toggle-btn" id="aboutBtn" onclick="toggleAbout()" aria-expanded="false" aria-controls="aboutBody">
-      <span class="about-btn-label">Read More</span>
-      <svg class="about-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
-    </button>
-  </div>
-  <div class="about-body" id="aboutBody">
-    <div class="about-divider"></div>
-    <div class="about-columns">
-      <div class="about-col about-left">
-        <p>So I started out studying electronics and communication engineering in India, fully convinced I was heading somewhere with circuits and signals. That did not happen. Somewhere between debugging code at midnight and getting weirdly obsessed with why a data pipeline was failing silently, I realised data engineering and AI was where I actually wanted to be. Not exactly the plan, but here we are and I am not complaining.</p>
-        <p>Right now I am finishing my master's in Data Analytics Engineering at <strong>Northeastern University</strong> (graduating December 2026) and working as a graduate TA for Deep Learning for AI. This past summer I was an AI/ML data science intern at <strong>Intuitive Surgical</strong>, where I built a RAG evaluation framework and clustered 1,100+ real user queries to find where the product was falling short. Before that I spent a semester at <strong>Medlaunch Concepts</strong>, building the data backbone of a healthcare AI platform out of clinical accreditation data that was clearly never designed to be machine-readable. Lately I have also gone down the knowledge graph rabbit hole (ontologies, OWL reasoning, SPARQL), because so much of what makes an AI system trustworthy comes down to how well the data underneath it is modeled.</p>
-      </div>
-      <div class="about-col">
-        <p>What actually drives me is the curiosity side of this field. Every few months there is a new tool, a new framework, a new way of thinking about a problem, and I genuinely get excited about that rather than overwhelmed by it. I like picking something up, breaking it, figuring out how it works, and then finding a real problem to apply it to. That itch to keep learning is probably what pushed me from electronics into data into ML into GenAI, and I do not see it stopping anytime soon.</p>
-        <p>Outside of work I am big on spending time with friends and family, whether that is a game night, a home-cooked dinner, or just a good night out. I work out regularly and take long walks with good music or a Mel Robbins podcast, which somehow always fixes whatever was wrong.</p>
-      </div>
+    <div class="about-text">
+      <p>I'm a data scientist and ML engineer finishing my master's at <strong>Northeastern</strong>, where I'm also a TA for Deep Learning for AI. Right now I'm most curious about what makes AI trustworthy: evaluating RAG systems, modeling data as knowledge graphs, and building pipelines that hold up in production.</p>
+      <p>I learn fastest by building. When a new tool comes along, I pick it up, take it apart, and look for a real problem to use it on. I like to work steadily, keep things organized, and see what I start through to the end.</p>
+      <p>The part of the work I enjoy most is explaining it. As a <strong>Peer Pathways mentor</strong> I help fellow graduate students find their footing, and through <strong>Toastmasters</strong> I keep practicing how to present clearly and speak with intention, so a complex model or pipeline becomes something a team can understand and act on.</p>
     </div>
   </div>
 </section>
@@ -1000,13 +974,6 @@ html.theme-anim,html.theme-anim *,html.theme-anim *::before,html.theme-anim *::a
 var REDUCED_MOTION=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 // ── ABOUT ACCORDION
-function toggleAbout(){
-  var body=document.getElementById('aboutBody'),btn=document.getElementById('aboutBtn');
-  var label=btn.querySelector('.about-btn-label'),open=body.classList.contains('open');
-  if(open){body.classList.remove('open');btn.setAttribute('aria-expanded','false');label.textContent='Read More';}
-  else{body.classList.add('open');btn.setAttribute('aria-expanded','true');label.textContent='Close';
-    setTimeout(function(){body.scrollIntoView({behavior:'smooth',block:'nearest'});},150);}
-}
 
 // ── CONTACT FORM
 function copyEmailToClipboard(){
